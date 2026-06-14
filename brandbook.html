@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:'Disp';src:url('./SoyuzGroteskBold.otf');font-weight:700;}
+@font-face{font-family:'Body';src:url('./SoyuzGroteskBold.otf');font-weight:400;}
+@font-face{font-family:'BodyB';src:url('./SoyuzGroteskBold.otf');font-weight:700;}
+/* Georgia digit overrides: later @font-face wins for overlapping range, so digits -> Georgia, text -> Soyuz */
+@font-face{font-family:'Disp';src:url('./GeorgiaBold.ttf');font-weight:700;unicode-range:U+0025,U+002B,U+002D,U+0030-0039,U+20BD,U+2212;}
+@font-face{font-family:'Body';src:url('./Georgia.ttf');font-weight:400;unicode-range:U+0025,U+002B,U+002D,U+0030-0039,U+20BD,U+2212;}
+@font-face{font-family:'BodyB';src:url('./GeorgiaBold.ttf');font-weight:700;unicode-range:U+0025,U+002B,U+002D,U+0030-0039,U+20BD,U+2212;}
+:root{
+  --graphite:#141210; --card:#1C1916; --card2:#232019;
+  --amber:#E0A53B; --sand:#F4F1EC; --muted:#9C958A; --line:#2E2A24;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+@page{size:A4;margin:0;}
+html,body{background:var(--graphite);}
+.page{
+  width:210mm;height:297mm;padding:16mm 15mm 14mm;
+  background:var(--graphite);color:var(--sand);
+  font-family:'Body',sans-serif;position:relative;overflow:hidden;
+  page-break-after:always;
+}
+.page:last-child{page-break-after:auto;}
+.page::before{content:"";position:absolute;inset:0;
+  background-image:radial-gradient(rgba(224,165,59,.05) 1px,transparent 1px);
+  background-size:7mm 7mm;pointer-events:none;}
+.page>*{position:relative;}
+.wm{position:absolute;right:12mm;top:30mm;font-family:'Disp';font-size:150pt;
+  line-height:1;color:rgba(244,241,236,.028);z-index:0;letter-spacing:-4px;}
+.kicker{font-family:'BodyB';font-size:9pt;letter-spacing:3px;color:var(--amber);text-transform:uppercase;}
+h1{font-family:'Disp';font-weight:700;line-height:.98;letter-spacing:-1px;}
+h2{font-family:'Disp';font-weight:700;font-size:29pt;line-height:1;letter-spacing:-.5px;margin-bottom:6mm;}
+.amber{color:var(--amber);}
+.muted{color:var(--muted);}
+.rule{height:2px;background:var(--amber);width:44mm;margin:4.5mm 0;}
+.foot{position:absolute;left:15mm;right:15mm;bottom:9mm;display:flex;justify-content:space-between;
+  font-family:'Body';font-size:7.5pt;color:var(--muted);border-top:1px solid var(--line);padding-top:3mm;letter-spacing:.5px;z-index:2;}
+.ico{width:9mm;height:9mm;stroke:var(--amber);stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+.ico-s{width:6mm;height:6mm;stroke:var(--amber);stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+/* cover */
+.cover{display:flex;height:100%;align-items:stretch;gap:10mm;}
+.cover .l{flex:1;display:flex;flex-direction:column;justify-content:center;}
+.cover .r{width:66mm;display:flex;align-items:center;}
+.photo{width:66mm;height:88mm;border:1px solid var(--line);border-radius:5mm;
+  background:#0E0C0A url('file:///Users/jayco/brandbook-build/photo.jpg') center 28%/cover no-repeat;
+  display:flex;align-items:flex-end;justify-content:center;overflow:hidden;position:relative;}
+.photo .ph{color:var(--muted);font-size:8.5pt;text-align:center;padding-bottom:6mm;}
+.photo::after{content:"";position:absolute;left:0;right:0;bottom:0;height:24mm;
+  background:linear-gradient(transparent,rgba(20,18,16,.85));}
+.cover h1{font-size:42pt;}
+.pillars{display:flex;flex-direction:column;gap:3mm;margin-top:6mm;}
+.pill{display:flex;align-items:center;gap:4mm;font-family:'BodyB';font-size:11pt;color:var(--sand);
+  background:var(--card);border:1px solid var(--line);padding:3mm 4mm;border-radius:3mm;}
+.handle{position:absolute;top:15mm;right:15mm;font-family:'BodyB';font-size:9pt;color:var(--muted);letter-spacing:1px;z-index:2;}
+/* bento */
+.bento{display:grid;grid-template-columns:1fr 1fr;gap:5mm;}
+.card{background:var(--card);border:1px solid var(--line);border-radius:4mm;padding:6mm;}
+.card .hd{display:flex;align-items:center;gap:4mm;margin-bottom:3mm;}
+.card .n{font-family:'BodyB';font-size:9pt;color:var(--amber);}
+.card h3{font-family:'Disp';font-size:13pt;letter-spacing:-.2px;}
+.card p{font-size:9.5pt;line-height:1.5;color:var(--muted);}
+.span2{grid-column:span 2;}
+.cred{display:flex;gap:6mm;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:4mm;padding:5mm;margin-top:5mm;}
+.certimg{height:34mm;width:auto;border:1px solid var(--line);border-radius:2mm;background:#fff;padding:1mm;}
+.cred .l{font-family:'BodyB';font-size:8pt;color:var(--amber);letter-spacing:1px;text-transform:uppercase;}
+.cred h4{font-family:'Disp';font-size:14pt;margin:2mm 0;letter-spacing:-.1px;}
+.cred p{font-size:9.5pt;color:var(--muted);}
+/* stats */
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5mm;margin-bottom:7mm;}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:4mm;padding:6mm;}
+.stat .big{font-family:'Disp';font-weight:700;font-size:31pt;color:var(--amber);line-height:1;letter-spacing:-.5px;}
+.stat .lab{font-size:8.5pt;color:var(--muted);margin-top:3mm;line-height:1.4;}
+/* exp rows */
+.row{border-top:1px solid var(--line);padding:4.5mm 0;}
+.row:first-of-type{border-top:none;}
+.row .top{display:flex;justify-content:space-between;align-items:baseline;}
+.row .ttl{font-family:'Disp';font-size:12pt;letter-spacing:-.1px;}
+.row .meta{font-family:'BodyB';font-size:8.5pt;color:var(--amber);}
+.row p{font-size:9pt;color:var(--muted);line-height:1.45;margin-top:2mm;}
+/* services */
+.srvgrid{display:grid;grid-template-columns:1fr 1fr;gap:5mm;}
+.srv{background:var(--card);border:1px solid var(--line);border-radius:4mm;padding:6mm;display:flex;flex-direction:column;}
+.srv .price{font-family:'Disp';font-weight:700;font-size:21pt;color:var(--amber);letter-spacing:-.5px;}
+.srv .hd{display:flex;align-items:center;gap:4mm;margin:2mm 0 2.5mm;}
+.srv h3{font-family:'Disp';font-size:12pt;letter-spacing:-.1px;line-height:1.1;}
+.srv p{font-size:8.7pt;line-height:1.45;color:var(--muted);}
+.feat{grid-column:span 2;background:var(--card2);}
+.feat .price{font-size:21pt;}
+.feat h3{font-size:16pt;}
+/* portfolio */
+.lead{font-size:10pt;color:var(--muted);line-height:1.55;margin-bottom:5mm;max-width:152mm;}
+.tag{display:inline-block;font-family:'BodyB';font-size:8pt;color:var(--graphite);background:var(--amber);padding:1.5mm 3mm;border-radius:2mm;letter-spacing:.5px;}
+.tag.live{background:#46B450;color:#0E0C0A;}
+.shot{display:block;margin:0 auto;max-width:100%;max-height:140mm;border:1px solid var(--line);border-radius:3mm;}
+.grid4{display:grid;grid-template-columns:1fr 1fr;gap:5mm;}
+.grid4 img{width:100%;height:92mm;object-fit:cover;object-position:top;border:1px solid var(--line);border-radius:3mm;display:block;}
+.feats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5mm;margin-top:6mm;}
+.fbox{background:var(--card);border:1px solid var(--line);border-radius:3mm;padding:5mm;}
+.fbox .hd{display:flex;align-items:center;gap:3mm;margin-bottom:2mm;}
+.fbox h4{font-family:'Disp';font-size:11pt;}
+.fbox p{font-size:8.3pt;color:var(--muted);line-height:1.4;margin-top:1mm;}
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:3mm;margin-top:6mm;}
+.chip{font-family:'BodyB';font-size:9pt;color:var(--sand);background:var(--card);border:1px solid var(--line);padding:2.5mm 4mm;border-radius:10mm;}
+.chip b{color:var(--amber);}
+.blocktitle{font-family:'BodyB';font-size:9pt;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-top:8mm;}
+/* contacts */
+.cgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4mm;margin-top:3mm;}
+.crow{background:var(--card);border:1px solid var(--line);border-radius:3mm;padding:4.5mm 5mm;display:flex;align-items:center;gap:4mm;}
+.crow .l{font-family:'BodyB';font-size:7.5pt;color:var(--amber);letter-spacing:1px;text-transform:uppercase;}
+.crow .v{font-size:8.7pt;margin-top:1mm;word-break:break-word;}
+.cta{margin-top:11mm;background:var(--card2);border:1px solid var(--line);border-radius:4mm;padding:11mm;display:flex;justify-content:space-between;align-items:center;min-height:62mm;}
+.cta .big{font-family:'Disp';font-size:24pt;letter-spacing:-.5px;}
+.cta .sub{font-size:9.5pt;color:var(--muted);margin-top:3mm;max-width:90mm;line-height:1.5;}
+.cta .h{font-family:'Disp';font-size:17pt;color:var(--amber);}
+.qrwrap{text-align:center;}
+.qr{width:38mm;height:38mm;border-radius:3mm;display:block;}
+.qrlab{font-size:8pt;color:var(--muted);margin-top:2.5mm;letter-spacing:.5px;}
+.crow{position:relative;padding-left:8mm;}
+.crow::before{content:"";position:absolute;left:0;top:4mm;bottom:4mm;width:2px;background:var(--amber);border-radius:2px;}
+.srvbar{margin-top:5mm;background:var(--card2);border:1px solid var(--line);border-radius:3mm;padding:5mm 6mm;font-family:'BodyB';font-size:10pt;color:var(--sand);text-align:center;letter-spacing:.5px;}
+.srvbar b{color:var(--amber);}
+</style>
+</head>
+<body>
+
+<!-- 1 COVER -->
+<section class="page cover">
+  <div class="handle">@pmvision_ai</div>
+  <div class="l">
+    <div class="kicker">Брендбук · Портфолио · 2026</div>
+    <div class="rule"></div>
+    <h1>Жасур<br>Ахмадалиев</h1>
+    <p class="muted" style="font-size:11.5pt;margin-top:5mm;line-height:1.5;">
+      Продакт-менеджер на стыке трёх направлений. Показываю работу продакта изнутри.</p>
+    <div class="pillars">
+      <div class="pill"><svg class="ico-s" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></svg>AI-технологии</div>
+      <div class="pill"><svg class="ico-s" viewBox="0 0 24 24"><path d="M3 21h18"/><rect x="5" y="12" width="3" height="6"/><rect x="10.5" y="8" width="3" height="10"/><rect x="16" y="4" width="3" height="14"/></svg>Маркетинг</div>
+      <div class="pill"><svg class="ico-s" viewBox="0 0 24 24"><circle cx="5" cy="6" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><path d="M7 6h3M14 6h3M12 8v5"/><rect x="8" y="13" width="8" height="5" rx="1"/></svg>Продакт-менеджмент</div>
+    </div>
+  </div>
+  <div class="r"><div class="photo"></div></div>
+  <div class="foot"><span>Жасур Ахмадалиев</span><span>jasurakhmadaliev283@gmail.com</span></div>
+</section>
+
+<!-- 2 КТО Я -->
+<section class="page">
+  <div class="wm">01</div>
+  <div class="kicker">01 · Кто я</div>
+  <div class="rule"></div>
+  <h2>Продукт, AI<br>и маркетинг</h2>
+  <p class="lead">Продакт-менеджер и маркетинг-аналитик. Запускал продукты с нуля,
+  строю AI-системы для аналитики, автоматизации и поиска работы, показываю процесс
+  публично в канале @pmvision_ai. Беру задачу, ставлю гипотезу, проверяю на реальных данных.</p>
+  <div class="bento">
+    <div class="card"><div class="hd"><svg class="ico" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></svg><div class="n">01</div></div>
+      <h3>AI-технологии</h3><p style="margin-top:2mm;">Claude, n8n, Voiceflow, Whisper. Автоматизация процессов и аналитики под конкретные задачи.</p></div>
+    <div class="card"><div class="hd"><svg class="ico" viewBox="0 0 24 24"><path d="M3 21h18"/><rect x="5" y="12" width="3" height="6"/><rect x="10.5" y="8" width="3" height="10"/><rect x="16" y="4" width="3" height="14"/></svg><div class="n">02</div></div>
+      <h3>Маркетинг</h3><p style="margin-top:2mm;">Продуктовый и контент-маркетинг. Воронки, метрики, тексты под платформы, запуск контента.</p></div>
+    <div class="card span2"><div class="hd"><svg class="ico" viewBox="0 0 24 24"><circle cx="5" cy="6" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><path d="M7 6h3M14 6h3M12 8v5"/><rect x="8" y="13" width="8" height="5" rx="1"/></svg><div class="n">03</div></div>
+      <h3>Продакт-менеджмент</h3><p style="margin-top:2mm;">Discovery, CustDev, CJM, гипотезы, MVP. От идеи до запуска и измеримого результата.</p></div>
+  </div>
+  <div class="cred">
+    <img class="certimg" src="file:///tmp/brandbook_assets/cert.png">
+    <div>
+      <div class="l">Сертификат</div>
+      <h4>AI for Product Managers</h4>
+      <p>DeepLearning.AI · Coursera</p>
+    </div>
+  </div>
+  <div class="foot"><span>Кто я</span><span>@pmvision_ai</span></div>
+</section>
+
+<!-- 3 ОПЫТ -->
+<section class="page">
+  <div class="wm">02</div>
+  <div class="kicker">02 · Опыт</div>
+  <div class="rule"></div>
+  <h2>Реальные<br>проекты</h2>
+  <div class="stats">
+    <div class="stat"><div class="big">400</div><div class="lab">клиентов за 3 месяца, Instameal</div></div>
+    <div class="stat"><div class="big">78</div><div class="lab">NPS, рост с 62, Синергия</div></div>
+    <div class="stat"><div class="big">−18%</div><div class="lab">закупочные издержки, Молот</div></div>
+  </div>
+  <div class="row"><div class="top"><span class="ttl">Instameal · FoodTech</span><span class="meta">Основатель, PM · 2024</span></div>
+    <p>Запуск с нуля до MVP (Telegram-бот и сайт). Конверсия в заказ ~40%, команда ~8 человек.</p></div>
+  <div class="row"><div class="top"><span class="ttl">Университет «Синергия»</span><span class="meta">Junior PM / координатор · 2023–2025</span></div>
+    <p>40+ клиентов, 3 проекта без срыва сроков, время реакции сократилось ~на 30%.</p></div>
+  <div class="row"><div class="top"><span class="ttl">IDF Lab · НИУ ВШЭ</span><span class="meta">Аналитик · 2023–2024</span></div>
+    <p>RFM-анализ клиентской базы, повторные продажи выросли ~на 15%.</p></div>
+  <div class="row"><div class="top"><span class="ttl">Молот</span><span class="meta">Консалтинг (фриланс) · 2026</span></div>
+    <p>Аналитика продаж и логистика закупок на связке Claude + Google Sheets + Obsidian.</p></div>
+  <div class="row"><div class="top"><span class="ttl">Yonma Yon</span><span class="meta">Основатель, PM · 2024</span></div>
+    <p>Indie-стартап: переговоры с поставщиками, CustDev, тест спроса и базовой модели.</p></div>
+  <p class="muted" style="font-size:8pt;margin-top:5mm;">Цифры в результатах оценочные, на основе наблюдений.</p>
+  <div class="foot"><span>Опыт</span><span>@pmvision_ai</span></div>
+</section>
+
+<!-- 4 УСЛУГИ -->
+<section class="page">
+  <div class="wm">03</div>
+  <div class="kicker">03 · Услуги</div>
+  <div class="rule"></div>
+  <h2>Чем помогаю</h2>
+  <div class="srvgrid">
+    <div class="srv feat">
+      <div class="price">от 35 000 ₽</div>
+      <div class="hd"><svg class="ico" viewBox="0 0 24 24"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M7 6h10M6 8l5 8M18 8l-5 8"/></svg>
+        <h3>CRM + AI автоматизация под ключ (amoCRM / Битрикс)</h3></div>
+      <p>Настройка CRM плюс AI-слой: воронка и этапы сделки, импорт базы, базовая автоматизация (3 сценария), AI-агент для входящих обращений, интеграция с Telegram или WhatsApp.</p>
+    </div>
+    <div class="srv">
+      <div class="price">от 25 000 ₽</div>
+      <div class="hd"><svg class="ico" viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="10" rx="2"/><path d="M12 4v4"/><circle cx="12" cy="4" r="1"/><circle cx="9.5" cy="13" r="1"/><circle cx="14.5" cy="13" r="1"/><path d="M3 12v3M21 12v3"/></svg>
+        <h3>Внедрение AI-агента под задачу</h3></div>
+      <p>AI-агент под конкретную задачу: обработка обращений, квалификация лидов, внутренний ассистент, автоответы. Разбор задачи и техническое ТЗ.</p>
+    </div>
+    <div class="srv">
+      <div class="price">от 15 000 ₽</div>
+      <div class="hd"><svg class="ico" viewBox="0 0 24 24"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M7 6h10M6 8l5 8M18 8l-5 8"/></svg>
+        <h3>Автоматизация процесса (n8n)</h3></div>
+      <p>Связка CRM, мессенджеров, AI и таблиц. Заявка из формы превращается в карточку CRM, уходит уведомление в Telegram, клиент получает AI-ответ. Схема, настройка, тест, инструкция. Без кода.</p>
+    </div>
+    <div class="srv">
+      <div class="price">от 8 000 ₽</div>
+      <div class="hd"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4M9 11h4M11 9v4"/></svg>
+        <h3>Продуктовый аудит AI-инструментов</h3></div>
+      <p>Разбор стека (ChatGPT, Notion AI, Copilot), где теряются время и деньги. Итог: 1-страничный план оптимизации с приоритетами. Встреча 1,5 часа плюс документ.</p>
+    </div>
+    <div class="srv">
+      <div class="price">от 3 500 ₽</div>
+      <div class="hd"><svg class="ico" viewBox="0 0 24 24"><path d="M5 5h14v10H9l-4 4z"/><path d="M8 9h8M8 12h5"/></svg>
+        <h3>Консультация, разбор задачи (1 час)</h3></div>
+      <p>CRM, автоматизация, AI-инструменты или процессы. Чёткий план действий и инструменты под вашу ситуацию. Zoom или звонок плюс письменное резюме.</p>
+    </div>
+  </div>
+  <div class="srvbar"><b>·</b> Все услуги и заявки: vk.com/club239481333 · PM+AI | tools</div>
+  <div class="foot"><span>Услуги · PM+AI | tools</span><span>@pmvision_ai</span></div>
+</section>
+
+<!-- 5 ПОРТФОЛИО · витрина -->
+<section class="page">
+  <div class="kicker">04 · Портфолио</div>
+  <div class="rule"></div>
+  <h2>Expat Roadmap SEA</h2>
+  <p class="lead"><span class="tag live">Live</span> <span class="tag">Next.js + Supabase</span> &nbsp; expat-roadmap-sea.vercel.app<br><br>
+  Платформа для экспатов и цифровых кочевников в Юго-Восточной Азии: карта виз и городов, жильё, сообщество, события, работа. Собрал и задеплоил сам через Cursor + Claude.</p>
+  <img class="shot" src="file:///tmp/brandbook_assets/01_home.png">
+  <div class="feats">
+    <div class="fbox"><div class="hd"><svg class="ico-s" viewBox="0 0 24 24"><circle cx="12" cy="10" r="3"/><path d="M12 2a7 7 0 0 0-7 7c0 5 7 12 7 12s7-7 7-12a7 7 0 0 0-7-7z"/></svg><h4>Карта</h4></div><p>Визы, города и стоимость жизни на интерактивной карте.</p></div>
+    <div class="fbox"><div class="hd"><svg class="ico-s" viewBox="0 0 24 24"><path d="M4 11l8-6 8 6"/><path d="M6 10v8h12v-8"/></svg><h4>Жильё</h4></div><p>Хостелы, аренда и коливинги под удалённую работу.</p></div>
+    <div class="fbox"><div class="hd"><svg class="ico-s" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 19c0-3 3-5 6-5s6 2 6 5"/><circle cx="17" cy="9" r="2"/></svg><h4>Сообщество</h4></div><p>Экспаты, события и работа в регионе.</p></div>
+  </div>
+  <div class="foot"><span>Портфолио · Expat Roadmap SEA</span><span>@pmvision_ai</span></div>
+</section>
+
+<!-- 6 ПОРТФОЛИО · экраны -->
+<section class="page">
+  <div class="kicker">04 · Портфолио · экраны</div>
+  <div class="rule"></div>
+  <h2>Интерфейс</h2>
+  <div class="grid4">
+    <img src="file:///tmp/brandbook_assets/02_map.png">
+    <img src="file:///tmp/brandbook_assets/03_community.png">
+    <img src="file:///tmp/brandbook_assets/05_jobs.png">
+    <img src="file:///tmp/brandbook_assets/04_housing.png">
+  </div>
+  <div class="foot"><span>Портфолио · экраны</span><span>@pmvision_ai</span></div>
+</section>
+
+<!-- 6.5 ПОРТФОЛИО · сайт -->
+<section class="page">
+  <div class="kicker">04 · Портфолио · сайт</div>
+  <div class="rule"></div>
+  <h2>Сайт-портфолио и JasurGPT</h2>
+  <p class="lead"><span class="tag live">Live</span> <span class="tag">Next.js</span> &nbsp; jasur-portfolio-pied.vercel.app<br><br>
+  Личный сайт с AI-чатом JasurGPT, обученным на резюме и проектах: про опыт и кейсы можно спросить прямо на странице. Внутри витрина проектов: AI Career System, Expat Roadmap SEA, RAG Starter.</p>
+  <img class="shot" src="file:///tmp/brandbook_assets/live_portfolio_hero.png">
+  <div class="foot"><span>Портфолио · сайт</span><span>@pmvision_ai</span></div>
+</section>
+
+<!-- 7 ПОРТФОЛИО · ещё -->
+<section class="page">
+  <div class="wm">04</div>
+  <div class="kicker">04 · Портфолио · ещё</div>
+  <div class="rule"></div>
+  <h2>Другие проекты</h2>
+  <div class="bento">
+    <div class="card"><div class="hd"><svg class="ico" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="19" cy="18" r="2"/></svg><span class="tag live">Live</span></div>
+      <h3>AI Career System</h3><p style="margin-top:2mm;">Анализ вакансий, адаптация резюме под ATS, авто-cover letters. Claude + n8n + Google Sheets + Telegram.</p></div>
+    <div class="card"><div class="hd"><svg class="ico" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3 3 7 3s7-1.3 7-3M5 12v6c0 1.7 3 3 7 3s7-1.3 7-3"/></svg></div>
+      <h3>RAG Starter</h3><p style="margin-top:2mm;">Open-source RAG-шаблон: Gemini API + Ollama. Для портфолио и внедрений. В работе.</p></div>
+    <div class="card"><div class="hd"><svg class="ico" viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="10" rx="2"/><path d="M12 4v4"/><circle cx="12" cy="4" r="1"/><circle cx="9.5" cy="13" r="1"/><circle cx="14.5" cy="13" r="1"/></svg></div>
+      <h3>Claude + Telegram + Whisper</h3><p style="margin-top:2mm;">Голосовые из Telegram расшифровываются локально через Whisper, Claude отвечает обратно. Собрал через терминал.</p></div>
+    <div class="card"><div class="hd"><svg class="ico" viewBox="0 0 24 24"><path d="M5 5h14v10H9l-4 4z"/><path d="M8 9h8M8 12h5"/></svg></div>
+      <h3>@pmvision_ai · контент</h3><p style="margin-top:2mm;">AI, продукт и карьера. Дзен: дочитываемость 67%. Threads: ~1500 просмотров на ветку.</p></div>
+  </div>
+  <div class="blocktitle">Инструменты</div>
+  <div class="chips">
+    <span class="chip"><b>·</b> Claude</span><span class="chip"><b>·</b> ChatGPT / API</span><span class="chip"><b>·</b> n8n</span>
+    <span class="chip"><b>·</b> Voiceflow</span><span class="chip"><b>·</b> Whisper</span><span class="chip"><b>·</b> Cursor</span>
+    <span class="chip"><b>·</b> Figma</span><span class="chip"><b>·</b> Obsidian</span><span class="chip"><b>·</b> Google Sheets</span>
+    <span class="chip"><b>·</b> NotebookLM</span>
+  </div>
+  <div class="blocktitle">Как я работаю</div>
+  <div class="stats" style="margin-top:4mm;margin-bottom:0;">
+    <div class="stat"><div class="big">01</div><div class="lab">Беру задачу и считаю, где теряются деньги и время.</div></div>
+    <div class="stat"><div class="big">02</div><div class="lab">Ставлю гипотезу и собираю решение на AI-инструментах.</div></div>
+    <div class="stat"><div class="big">03</div><div class="lab">Проверяю на реальных данных, оставляю то, что работает.</div></div>
+  </div>
+  <div class="foot"><span>Портфолио · другие проекты</span><span>@pmvision_ai</span></div>
+</section>
+
+<!-- 8 КОНТАКТЫ -->
+<section class="page">
+  <div class="wm">05</div>
+  <div class="kicker">05 · Контакты</div>
+  <div class="rule"></div>
+  <h2>Связаться</h2>
+  <div class="cgrid">
+    <div class="crow"><div><div class="l">Telegram</div><div class="v">@pmvision_ai</div></div></div>
+    <div class="crow"><div><div class="l">LinkedIn</div><div class="v">linkedin.com/in/jasur-akhmadaliev</div></div></div>
+    <div class="crow"><div><div class="l">Email</div><div class="v">jasurakhmadaliev283@gmail.com</div></div></div>
+    <div class="crow"><div><div class="l">GitHub</div><div class="v">github.com/jayco2610</div></div></div>
+    <div class="crow"><div><div class="l">Medium</div><div class="v">medium.com/@jasurakhmadaliev283</div></div></div>
+    <div class="crow"><div><div class="l">VC.ru</div><div class="v">vc.ru/id5991727</div></div></div>
+    <div class="crow"><div><div class="l">Habr</div><div class="v">habr.com/ru/users/Akhmadaliev</div></div></div>
+    <div class="crow"><div><div class="l">VK · сообщество</div><div class="v">vk.com/club239481333</div></div></div>
+    <div class="crow"><div><div class="l">VK · личная</div><div class="v">vk.com/itsjayco</div></div></div>
+  </div>
+  <div class="cta">
+    <div>
+      <div class="big">Обсудить задачу</div>
+      <div class="sub">CRM, автоматизация, AI-инструменты и процессы. Пишите в Telegram или на почту. Полное резюме по запросу.</div>
+      <div class="h" style="margin-top:6mm;">@pmvision_ai</div>
+      <div class="sub" style="margin-top:2mm;">jasur-portfolio-pied.vercel.app</div>
+    </div>
+    <div class="qrwrap"><img class="qr" src="file:///tmp/brandbook_assets/qr_tg.png"><div class="qrlab">Telegram-канал</div></div>
+  </div>
+  <div class="foot"><span>Жасур Ахмадалиев</span><span>@pmvision_ai</span></div>
+</section>
+
+</body>
+</html>
